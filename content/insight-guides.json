@@ -553,6 +553,10 @@
       "Six questions before the next investment.",
       "Explore Meridian’s proposed service assistant. Each topic pairs an operating response with a limitation and the evidence to request."
     ],
+    "lab_link": {
+      "label": "See the Meridian AI assessment walkthrough",
+      "url": "/deck.html"
+    },
     "steps": [
       {
         "label": "Value",
