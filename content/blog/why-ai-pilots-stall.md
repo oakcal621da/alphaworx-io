@@ -32,3 +32,5 @@ Decide who can pause the workflow, which conditions require human handling, and 
 Scaling need not mean opening the capability to every department. It can mean adding one representative queue, testing another class of documents, or extending a supervised workflow to a second team. Each step should resolve a named uncertainty rather than merely increase usage.
 
 A useful review ends with one of three decisions: expand within stated limits, revise the design and test again, or stop. All three can protect the business. The weak outcome is continued spending without a decision because the pilot remains popular. Give the owner enough authority to close that loop—and make the evidence visible to the people funding it.
+
+For a worked example, see [how to evaluate an AI pilot](https://caiokb.com/sample). The guide follows Meridian’s support assistant through its exit review and shows what would justify scaling, extending, changing direction, or stopping.

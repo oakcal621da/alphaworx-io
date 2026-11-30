@@ -27,6 +27,8 @@ Exercise a failure you can survive. Walk through a provider change, an unexpecte
 
 Hold a portfolio review that compares evidence against the original commitments. Continue what is useful, repair what is constrained, and stop work that lacks a credible value case. Publish the resulting decisions to the teams affected. The quarter should end with a repeatable cadence and a prioritized backlog—not with a declaration that governance is complete.
 
+If the review calls for board approval, see [how to turn an AI portfolio review into a board decision request](https://caiokb.com/lesson). The worked example puts verified value, spending against forecast, and control coverage alongside the decision directors need to make.
+
 ## Judge the hub by the decisions it enables
 
 Useful measures include the time to provision an approved route, the proportion of known production workflows with verified owners, unresolved data exceptions, and the ability to trace a change to its business impact. Set the denominator and verification method before presenting a percentage. An inventory statistic should never imply visibility over systems that have not been discovered.

@@ -39,6 +39,8 @@ For Meridian, a release decision could include a cost range per accepted respons
 
 An executive sponsor should settle conflicts that exceed delegated authority: competing portfolio priorities, funding gaps, or an operating constraint that changes the investment case. Specialists establish the relevant constraints; the sponsor cannot simply waive legal obligations or technical facts. The decision should record conditions, owners, a review date, and the reason for proceeding or stopping.
 
+When the decision belongs to the board, the [CAIO University lesson on AI board reporting](https://caiokb.com/lesson) shows how to present the evidence and state exactly what directors are being asked to approve.
+
 There is research support for organizing responsibilities differently by function. [McKinsey's March 2025 survey analysis](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value) describes more centralized risk and data governance alongside commonly hybrid arrangements for talent and adoption. That observation does not prove one structure will fit every firm. NIST's voluntary [AI RMF Playbook](https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook) supplies broader governance actions that can be adapted to the context.
 
 Start with one real decision. Ask each participant who decides, who supplies evidence, and who must be consulted. Resolve conflicting answers before scaling the workflow. This is how a mandate becomes an operating practice people can use.
