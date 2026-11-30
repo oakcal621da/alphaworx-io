@@ -9,6 +9,8 @@ updated: 2026-09-05
 
 A platform hub earns its place by making important work easier to run. It needs a mandate, but it also needs customers inside the business and a service those customers can use. Treat the first 90 days as a sequence of operating commitments, with evidence at each review, rather than a promise to finish enterprise AI governance in one quarter.
 
+If you want outside help, [see what Alphaworx advisers do in the first 90 days](https://alphaworx.io/advisory.html#first-90-days). In a typical engagement we map existing AI use and select priorities in month one, help owners establish controls and track costs in month two, then review pilot evidence with leadership and recommend the next investment in month three.
+
 ## Days 1–30: establish the mandate and ship a useful route
 
 Choose an executive sponsor who can resolve a dispute about budget, risk, or ownership. Write down who can approve a use case, grant access, accept an exception, and pause a deployment. Give business units ownership of outcomes while making the hub responsible for a defined set of shared capabilities. Staffing should follow those responsibilities; there is no universal headcount that makes the model work.
