@@ -1,0 +1,7 @@
+/* AIR report landing page (content/pages/air-global-ai-regulation-2026.html) */
+.phero .wrap.air-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:center}
+.air-cover{display:block;max-width:400px;justify-self:end}
+.air-cover img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 18px 40px rgba(23,39,51,.22),0 2px 6px rgba(23,39,51,.12)}
+#findings .trio.three{row-gap:28px}
+@media (max-width:860px){.phero .wrap.air-hero{grid-template-columns:1fr;gap:32px}.air-cover{justify-self:start;max-width:300px}}
+.phero .wrap.air-hero>*{grid-column:auto}
