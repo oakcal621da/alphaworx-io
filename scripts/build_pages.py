@@ -53,7 +53,7 @@ PAGES = [
          desc='Open roles at Alphaworx: remote roles in the United States and Europe, plus contract advisory '
               'and reviewer work.'),
     dict(out='privacy/index.html', src='privacy.html', path='/privacy/', nav=None, legal=True,
-         label='Privacy', heading='Privacy notice', updated='Last updated November 25, 2026',
+         label='Privacy', heading='Privacy notice', updated='Last updated December 3, 2026',
          title='Privacy notice — Alphaworx',
          desc='How Alphaworx handles information when you visit this website, send an inquiry, schedule a conversation, '
               'or apply for a role.'),
@@ -161,25 +161,33 @@ def role_cards():
     return '\n'.join(out)
 
 
-def apply_dialog(title):
+def apply_dialog(title, location=''):
     """The application form on a role page. apply.js opens it; without the script the Apply links stay email links."""
     from html import escape
     t = escape(title)
+    # Sponsorship (Don, Dec 3, 2026): a role tied to the United States asks about the United States; the others ask
+    # about the applicant's own country. Ask only whether sponsorship is needed, never about citizenship.
+    where = 'the United States' if 'United States' in location else 'the country where you are based'
+
     return f'''<dialog class="contact-dialog" id="apply-dialog" aria-labelledby="apply-title" aria-describedby="apply-description">
 <div class="contact-dialog-head" id="apply-dialog-head">
 <span class="contact-eyebrow"><i></i>Apply</span>
 <button class="contact-dismiss" type="button" data-close-apply aria-label="Close application form">×</button>
 <h2 id="apply-title">{t}</h2>
-<p id="apply-description">Send us your details with your résumé, a link to it, or your LinkedIn profile.</p>
+<p id="apply-description">Tell us where you're based and why we should consider you, and send your résumé or LinkedIn profile.</p>
 </div>
 <form class="contact-form" id="apply-form">
 <input type="hidden" name="position" value="{t}">
 <div class="contact-fields">
 <div class="contact-field"><label for="apply-name">Name</label><input id="apply-name" name="name" autocomplete="name" maxlength="120" required autofocus></div>
 <div class="contact-field"><label for="apply-email">Email</label><input id="apply-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+<div class="contact-field full"><label for="apply-location">Where are you based?</label><input id="apply-location" name="location" autocomplete="address-level2" maxlength="120" required placeholder="City, and state or country"></div>
+<fieldset class="contact-choice"><legend>Will you need visa sponsorship to work for us in {where}?</legend>
+<label><input type="radio" name="sponsorship" value="no" required> No, I don't need sponsorship</label>
+<label><input type="radio" name="sponsorship" value="yes"> Yes, I would need sponsorship</label></fieldset>
+<div class="contact-field full"><label for="apply-message">Why should we consider you for this role? <span>(a few sentences, at least 150 characters)</span></label><textarea id="apply-message" name="message" minlength="150" maxlength="2000" required placeholder="What draws you to the role, and one or two things you've done that make you a fit."></textarea></div>
 <div class="contact-field full"><label for="apply-resume">Résumé <span>(PDF or Word, up to 5 MB)</span></label><input id="apply-resume" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></div>
 <div class="contact-field full"><label for="apply-link">LinkedIn or résumé link <span>(if you're not attaching a file)</span></label><input id="apply-link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://www.linkedin.com/in/…"></div>
-<div class="contact-field full"><label for="apply-message">Why this role? <span>(optional)</span></label><textarea id="apply-message" name="message" maxlength="3000" placeholder="A few lines on your experience and what draws you to the role…"></textarea></div>
 </div>
 <div class="contact-honeypot" aria-hidden="true"><label for="apply-website">Leave this blank</label><input id="apply-website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 <p class="contact-form-note" id="apply-delivery-note"></p>
@@ -237,7 +245,7 @@ def role_pages():
             f'<aside class="role-aside"><div class="role-facts">{facts}</div>'
             f'<a class="primary" href="{apply}" data-apply>Apply for this role <span>→</span></a>'
             f'<a class="text-cta" href="/careers.html">All open roles</a></aside>'
-            f'</div></section>\n' + apply_dialog(r['title']))
+            f'</div></section>\n' + apply_dialog(r['title'], r.get('location', '')))
         pages.append(dict(out=f'careers/{r["slug"]}.html', path=f'/careers/{r["slug"]}.html', nav=None, body=body,
                           css=['/assets/site/careers.css'], js=['/assets/apply.js'],
                           title=f'{r["title"]} — Careers at Alphaworx',

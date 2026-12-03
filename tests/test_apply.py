@@ -10,6 +10,8 @@ from unittest.mock import MagicMock
 from app import CAREERS_FILE, create_app
 
 ROLE = json.loads(CAREERS_FILE.read_text())['roles'][0]['title']
+WHY = ('Eight years leading enterprise software rollouts for regulated clients. I took a bank from contract to live '
+       'use in eleven weeks and stayed on as their main contact after launch.')
 
 
 class ApplyTests(unittest.TestCase):
@@ -25,7 +27,7 @@ class ApplyTests(unittest.TestCase):
 
     def payload(self, **changes):
         data = dict(name='Test Applicant', email='applicant@example.org', position=ROLE,
-            link='https://www.linkedin.com/in/test-applicant', message='An illustrative test application.',
+            link='https://www.linkedin.com/in/test-applicant', location='Austin, Texas', sponsorship='no', message=WHY,
             token=self.client.get('/api/contact/config').json['token'])
         data.update(changes)
         return data
@@ -44,11 +46,34 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(message['Subject'], f'Job application: {ROLE}')
         body = message.get_content()
         self.assertIn('https://www.linkedin.com/in/test-applicant', body)
-        self.assertIn('An illustrative test application.', body)
+        self.assertIn('Based in: Austin, Texas\nNeeds visa sponsorship: No', body)
+        self.assertIn(f'Why we should consider them:\n{WHY}', body)
+        self.assertLess(body.index('Why we should consider them'), body.index('Résumé:'))
 
-    def test_note_is_optional(self):
-        self.assertEqual(self.post(self.payload(message='')).status_code, 200)
-        self.assertIn('Note:\nNot provided', self.sender.call_args.args[0].get_content())
+    def test_location_is_required(self):
+        for location in ('', '   '):
+            result = self.post(self.payload(location=location))
+            self.assertEqual(result.status_code, 400)
+            self.assertIn('where you are based', result.json['error'])
+        self.sender.assert_not_called()
+
+    def test_sponsorship_answer_is_required(self):
+        for answer in ('', 'maybe', 'No'):
+            result = self.post(self.payload(sponsorship=answer))
+            self.assertEqual(result.status_code, 400, answer)
+            self.assertIn('visa sponsorship', result.json['error'])
+        self.sender.assert_not_called()
+        self.assertEqual(self.post(self.payload(sponsorship='yes')).status_code, 200)
+        self.assertIn('Needs visa sponsorship: Yes', self.sender.call_args.args[0].get_content())
+
+    def test_reason_must_be_a_few_sentences(self):
+        for message in ('', 'I would love to join.', ' ' * 200 + 'x' * 149):
+            result = self.post(self.payload(message=message))
+            self.assertEqual(result.status_code, 400)
+            self.assertIn('at least 150 characters', result.json['error'])
+        self.assertEqual(self.post(self.payload(message='x' * 2001)).status_code, 400)
+        self.sender.assert_not_called()
+        self.assertEqual(self.post(self.payload(message='x' * 150)).status_code, 200)
 
     def test_only_alphaworx_can_send_applications(self):
         for origin in ('https://caiokb.com', 'https://theaikb.com', 'https://example.org'):
@@ -77,7 +102,7 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(self.post(data).status_code, 200)
         self.assertEqual(self.post(data).status_code, 200)
         self.assertEqual(self.sender.call_count, 1)
-        self.assertEqual(self.post({**data, 'message': 'changed'}).status_code, 409)
+        self.assertEqual(self.post({**data, 'message': WHY + ' Changed.'}).status_code, 409)
 
     def test_honeypot_is_rejected(self):
         self.assertEqual(self.post(self.payload(_gotcha='filled')).status_code, 400)
