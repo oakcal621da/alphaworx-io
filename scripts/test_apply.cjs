@@ -20,13 +20,15 @@ class Element {
   reportValidity() { return true; }
 }
 
+const WHY='Ten years selling GRC software to risk and compliance leaders at mid-size banks. I closed the largest deal in my region last year, a nine-month sale to a CRO.';
+
 function run({ enabled, file=null }) {
   const ids=['apply-resume','apply-dialog','apply-form','apply-submit','apply-status','apply-delivery-note','apply-dialog-head','apply-success','apply-success-title'];
   const el=Object.fromEntries(ids.map(id=>[id,new Element(id)]));
   el['apply-success'].hidden=true;
   el['apply-resume'].files=file?[file]:[];
   el['apply-dialog'].closeButtons=[new Element('close')];
-  el['apply-form'].formData={position:'Account Executive, United States',name:'Avery Stone',email:'avery@example.com',link:'https://www.linkedin.com/in/avery',message:'Ten years selling GRC software.',_gotcha:''};
+  el['apply-form'].formData={position:'Account Executive, United States',name:'Avery Stone',email:'avery@example.com',link:'https://www.linkedin.com/in/avery',location:'Denver, Colorado',message:WHY,_gotcha:''};
   const calls=[]; let pageClick=null;
   const location={href:'https://alphaworx.io/careers/account-executive-us.html',origin:'https://alphaworx.io',hash:'',pathname:'/careers/account-executive-us.html'};
   const context={
@@ -88,6 +90,20 @@ function run({ enabled, file=null }) {
   assert.equal(t.calls.length,1);
   assert.match(t.el['apply-status'].textContent,/attach your résumé or add a link/i);
 
+  // Location and a short answer on why we should consider them are required.
+  t=run({enabled:true});
+  t.el['apply-form'].formData.location='  ';
+  t.click(); await new Promise(r=>setTimeout(r,0));
+  await t.el['apply-form'].dispatch('submit');
+  assert.equal(t.calls.length,1);
+  assert.match(t.el['apply-status'].textContent,/where you are based/i);
+  t=run({enabled:true});
+  t.el['apply-form'].formData.message='I would love to join.';
+  t.click(); await new Promise(r=>setTimeout(r,0));
+  await t.el['apply-form'].dispatch('submit');
+  assert.equal(t.calls.length,1);
+  assert.match(t.el['apply-status'].textContent,/at least 150 characters \(you have 21\)/);
+
   // Without the service: the button offers an email draft to jobs@ with the role as the subject; nothing is posted.
   t=run({enabled:false});
   t.click();
@@ -97,5 +113,6 @@ function run({ enabled, file=null }) {
   assert.equal(t.calls.length,1);
   assert.match(t.location.href,/^mailto:jobs@alphaworx\.io\?subject=Account%20Executive%2C%20United%20States&body=/);
   assert.match(decodeURIComponent(t.location.href),/linkedin\.com\/in\/avery/);
+  assert.match(decodeURIComponent(t.location.href),/Based in: Denver, Colorado[\s\S]*nine-month sale/);
   console.log('apply form: ok');
 })().catch(e=>{console.error(e);process.exit(1);});
