@@ -53,7 +53,7 @@ PAGES = [
          desc='Open roles at Alphaworx: remote roles in the United States and Europe, plus contract advisory '
               'and reviewer work.'),
     dict(out='privacy/index.html', src='privacy.html', path='/privacy/', nav=None, legal=True,
-         label='Privacy', heading='Privacy notice', updated='Last updated November 25, 2026',
+         label='Privacy', heading='Privacy notice', updated='Last updated December 3, 2026',
          title='Privacy notice — Alphaworx',
          desc='How Alphaworx handles information when you visit this website, send an inquiry, schedule a conversation, '
               'or apply for a role.'),
