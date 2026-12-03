@@ -27,7 +27,7 @@ class ApplyTests(unittest.TestCase):
 
     def payload(self, **changes):
         data = dict(name='Test Applicant', email='applicant@example.org', position=ROLE,
-            link='https://www.linkedin.com/in/test-applicant', location='Austin, Texas', message=WHY,
+            link='https://www.linkedin.com/in/test-applicant', location='Austin, Texas', sponsorship='no', message=WHY,
             token=self.client.get('/api/contact/config').json['token'])
         data.update(changes)
         return data
@@ -46,7 +46,7 @@ class ApplyTests(unittest.TestCase):
         self.assertEqual(message['Subject'], f'Job application: {ROLE}')
         body = message.get_content()
         self.assertIn('https://www.linkedin.com/in/test-applicant', body)
-        self.assertIn('Based in: Austin, Texas', body)
+        self.assertIn('Based in: Austin, Texas\nNeeds visa sponsorship: No', body)
         self.assertIn(f'Why we should consider them:\n{WHY}', body)
         self.assertLess(body.index('Why we should consider them'), body.index('Résumé:'))
 
@@ -56,6 +56,15 @@ class ApplyTests(unittest.TestCase):
             self.assertEqual(result.status_code, 400)
             self.assertIn('where you are based', result.json['error'])
         self.sender.assert_not_called()
+
+    def test_sponsorship_answer_is_required(self):
+        for answer in ('', 'maybe', 'No'):
+            result = self.post(self.payload(sponsorship=answer))
+            self.assertEqual(result.status_code, 400, answer)
+            self.assertIn('visa sponsorship', result.json['error'])
+        self.sender.assert_not_called()
+        self.assertEqual(self.post(self.payload(sponsorship='yes')).status_code, 200)
+        self.assertIn('Needs visa sponsorship: Yes', self.sender.call_args.args[0].get_content())
 
     def test_reason_must_be_a_few_sentences(self):
         for message in ('', 'I would love to join.', ' ' * 200 + 'x' * 149):

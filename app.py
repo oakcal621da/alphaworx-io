@@ -58,6 +58,7 @@ RESUME_MAX_BYTES = 5 * 1024 * 1024
 APPLY_MAX_BYTES = RESUME_MAX_BYTES + 64 * 1024  # the résumé plus the text fields and form overhead
 # Don, Dec 3, 2026: the first application arrived as a résumé alone. A few sentences on why we should consider them is required.
 APPLY_MESSAGE_MIN, APPLY_MESSAGE_MAX = 150, 2000
+SPONSORSHIP = {'no': 'No', 'yes': 'Yes'}  # whether the applicant would need visa sponsorship (Don, Dec 3, 2026)
 
 
 def resume_type(content):
@@ -564,7 +565,7 @@ def create_app(overrides=None):
         if error:
             return error
         data, ticket = submission
-        fields, error = read_fields(data, [('name', 120), ('email', 254), ('position', 160), ('location', 120), ('link', 500),
+        fields, error = read_fields(data, [('name', 120), ('email', 254), ('position', 160), ('location', 120), ('sponsorship', 10), ('link', 500),
                                            ('message', APPLY_MESSAGE_MAX)])
         if error:
             return error
@@ -572,6 +573,8 @@ def create_app(overrides=None):
             return fail('Enter your name and a valid email address.', 400)
         if not fields['location']:
             return fail('Tell us where you are based.', 400)
+        if fields['sponsorship'] not in SPONSORSHIP:
+            return fail('Tell us whether you would need visa sponsorship.', 400)
         if len(fields['message']) < APPLY_MESSAGE_MIN:
             return fail(f'Tell us in a few sentences (at least {APPLY_MESSAGE_MIN} characters) why we should consider you for this role.', 400)
         if fields['link'] and not APPLICATION_LINK.fullmatch(fields['link']):
@@ -599,7 +602,8 @@ def create_app(overrides=None):
         attachment = (resume, kind[0], f"{safe_name} - resume.{kind[1]}") if resume else None
         return send(ticket, fields['email'], f"Job application: {fields['position']}",
             f"New job application from the Alphaworx website\n\n"
-            f"Role: {fields['position']}\nName: {fields['name']}\nEmail: {fields['email']}\nBased in: {fields['location']}\n\n"
+            f"Role: {fields['position']}\nName: {fields['name']}\nEmail: {fields['email']}\nBased in: {fields['location']}\n"
+            f"Needs visa sponsorship: {SPONSORSHIP[fields['sponsorship']]}\n\n"
             f"Why we should consider them:\n{fields['message']}\n\n"
             f"Résumé: {'attached (' + attachment[2] + ')' if attachment else 'Not attached'}\n"
             f"Link: {fields['link'] or 'Not provided'}\n", address,

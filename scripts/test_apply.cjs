@@ -28,7 +28,7 @@ function run({ enabled, file=null }) {
   el['apply-success'].hidden=true;
   el['apply-resume'].files=file?[file]:[];
   el['apply-dialog'].closeButtons=[new Element('close')];
-  el['apply-form'].formData={position:'Account Executive, United States',name:'Avery Stone',email:'avery@example.com',link:'https://www.linkedin.com/in/avery',location:'Denver, Colorado',message:WHY,_gotcha:''};
+  el['apply-form'].formData={position:'Account Executive, United States',name:'Avery Stone',email:'avery@example.com',link:'https://www.linkedin.com/in/avery',location:'Denver, Colorado',sponsorship:'no',message:WHY,_gotcha:''};
   const calls=[]; let pageClick=null;
   const location={href:'https://alphaworx.io/careers/account-executive-us.html',origin:'https://alphaworx.io',hash:'',pathname:'/careers/account-executive-us.html'};
   const context={
@@ -98,6 +98,12 @@ function run({ enabled, file=null }) {
   assert.equal(t.calls.length,1);
   assert.match(t.el['apply-status'].textContent,/where you are based/i);
   t=run({enabled:true});
+  delete t.el['apply-form'].formData.sponsorship;
+  t.click(); await new Promise(r=>setTimeout(r,0));
+  await t.el['apply-form'].dispatch('submit');
+  assert.equal(t.calls.length,1);
+  assert.match(t.el['apply-status'].textContent,/visa sponsorship/i);
+  t=run({enabled:true});
   t.el['apply-form'].formData.message='I would love to join.';
   t.click(); await new Promise(r=>setTimeout(r,0));
   await t.el['apply-form'].dispatch('submit');
@@ -113,6 +119,6 @@ function run({ enabled, file=null }) {
   assert.equal(t.calls.length,1);
   assert.match(t.location.href,/^mailto:jobs@alphaworx\.io\?subject=Account%20Executive%2C%20United%20States&body=/);
   assert.match(decodeURIComponent(t.location.href),/linkedin\.com\/in\/avery/);
-  assert.match(decodeURIComponent(t.location.href),/Based in: Denver, Colorado[\s\S]*nine-month sale/);
+  assert.match(decodeURIComponent(t.location.href),/Based in: Denver, Colorado\nNeeds visa sponsorship: No[\s\S]*nine-month sale/);
   console.log('apply form: ok');
 })().catch(e=>{console.error(e);process.exit(1);});

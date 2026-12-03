@@ -52,12 +52,13 @@ form.addEventListener('submit',async event=>{
  const hasFile=!!(resumeInput.files&&resumeInput.files[0]);
  if(!data.name.trim()){setStatus('Please enter your name.','error');return;}
  if(!data.location.trim()){setStatus('Please tell us where you are based.','error');return;}
+ if(!data.sponsorship){setStatus('Please tell us whether you would need visa sponsorship.','error');return;}
  const written=data.message.trim().length;
  if(written<MIN_MESSAGE){setStatus(`Please tell us a little more about why we should consider you: at least ${MIN_MESSAGE} characters (you have ${written}).`,'error');return;}
  const problem=checkResume();if(problem){setStatus(problem,'error');return;}
  if(!hasFile&&!data.link.trim()){setStatus('Please attach your résumé or add a link to it or to your LinkedIn profile.','error');return;}
  if(!endpoint){
-  const draft=`Name: ${data.name.trim()}\nEmail: ${data.email.trim()}\nBased in: ${data.location.trim()}\nLink: ${data.link.trim()||'Not provided'}\n\nWhy you should consider me:\n${data.message.trim()}`;
+  const draft=`Name: ${data.name.trim()}\nEmail: ${data.email.trim()}\nBased in: ${data.location.trim()}\nNeeds visa sponsorship: ${data.sponsorship==='yes'?'Yes':'No'}\nLink: ${data.link.trim()||'Not provided'}\n\nWhy you should consider me:\n${data.message.trim()}`;
   location.href='mailto:jobs@alphaworx.io?subject='+encodeURIComponent(data.position)+'&body='+encodeURIComponent(draft);
   setStatus('Your email app should open with the draft. Attach your résumé there and send it to complete your application; your details remain in this form if you need them.');return;
  }
