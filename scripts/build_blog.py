@@ -109,6 +109,19 @@ def render_post(fields, body_html):
     )
 
 
+AIR_REPORT = (
+    '<a class="research-feature" href="/air/global-ai-regulation-2026/">'
+    '<div><span class="cat">New from AIR · Research report</span>'
+    '<h2>Global AI Regulation, December 2026</h2>'
+    '<p>Most of the legal risk a company faces from AI today comes from laws it already answers to. '
+    'A free 50-page report on what binds now, what starts in 2027 and 2028, and which laws are being enforced.</p>'
+    '<span class="research-feature-cta">Read the free report ↗</span></div>'
+    '<div class="research-feature-map" aria-hidden="true"><span>EVIDENCE CHECKED THROUGH 2 DEC 2026</span>'
+    '<b>EU · AI Act</b><b>US · Federal and states</b><b>China · Filing</b><b>UK · Data law</b>'
+    '<small>AIR Research by Alphaworx</small></div></a>'
+)
+
+
 def render_index(posts):
     ordered = sorted(posts, key=lambda p: p["date"], reverse=True)
     featured = next((p for p in ordered if p.get('featured') == 'true'), None)
@@ -154,7 +167,7 @@ def render_index(posts):
         'knowledge bases and advisory work, written out.</p>'
         '</div></div></section>'
         '<section class="section"><div class="wrap">'
-        + feature + f"<div class=\"post-grid\">{cards}</div>"
+        + AIR_REPORT + feature + f"<div class=\"post-grid\">{cards}</div>"
         '</div></section></main>'
         + site_footer()
     )
