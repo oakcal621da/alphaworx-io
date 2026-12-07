@@ -174,6 +174,7 @@ def render_sitemap(posts):
         (f"{SITE_URL}/advisory.html", "2026-10-23"),
         (f"{SITE_URL}/about.html", "2026-10-23"),
         (f"{SITE_URL}/partners.html", None),
+        (f"{SITE_URL}/air/global-ai-regulation-2026/", "2026-12-08"),
         (f"{SITE_URL}/careers.html", None),
         *[(f"{SITE_URL}/careers/{r['slug']}.html", None) for r in json.loads(
             (Path(__file__).resolve().parent.parent / 'content' / 'careers.json').read_text())['roles']],

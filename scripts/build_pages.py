@@ -52,6 +52,11 @@ PAGES = [
          title='Careers — Alphaworx',
          desc='Open roles at Alphaworx: remote roles in the United States and Europe, plus contract advisory '
               'and reviewer work.'),
+    dict(out='air/global-ai-regulation-2026/index.html', src='air-global-ai-regulation-2026.html',
+         path='/air/global-ai-regulation-2026/', nav=None, css=['/assets/site/air.css'],
+         title='Global AI Regulation, December 2026 — AIR Research by Alphaworx',
+         desc='Free 50-page AIR report: how AI law works across the EU, US, China and UK, what applies now, '
+              'what starts in 2027 and 2028, and which laws are actually being enforced.'),
     dict(out='privacy/index.html', src='privacy.html', path='/privacy/', nav=None, legal=True,
          label='Privacy', heading='Privacy notice', updated='Last updated December 3, 2026',
          title='Privacy notice — Alphaworx',
