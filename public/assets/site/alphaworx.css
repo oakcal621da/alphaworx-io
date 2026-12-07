@@ -130,3 +130,9 @@ a.audience:hover .go{color:var(--ink)}
 @media(max-width:900px){.feature.flip{grid-template-columns:1fr}}
 /* A link to a section of the privacy notice lands below the sticky header. */
 .legal h2[id]{scroll-margin-top:110px}
+
+/* Launch-week strip above the home hero linking the AIR report (Dec 2026) */
+.air-strip{display:block;text-align:center;padding:11px 20px;background:#172733;color:#f4f3ef;font-size:15px;text-decoration:none}
+.air-strip b{color:#d8bd86;font-weight:600;margin-right:10px;letter-spacing:.04em}
+.air-strip span{margin-left:6px}
+.air-strip:hover{background:#25465b}
