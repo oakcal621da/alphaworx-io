@@ -5,3 +5,11 @@
 #findings .trio.three{row-gap:28px}
 @media (max-width:860px){.phero .wrap.air-hero{grid-template-columns:1fr;gap:32px}.air-cover{justify-self:start;max-width:300px}}
 .phero .wrap.air-hero>*{grid-column:auto}
+
+.air-podcast{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.air-podcast h2{margin:12px 0 16px}
+.air-podcast p{font-size:1rem;line-height:1.65}
+.air-podcast .air-podcast-note{font-size:.875rem}
+.air-podcast-player{min-width:0}
+.air-podcast-player audio{display:block;width:100%;margin-bottom:20px}
+@media(max-width:860px){.air-podcast{grid-template-columns:1fr;gap:24px}}
