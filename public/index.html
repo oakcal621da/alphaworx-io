@@ -91,10 +91,12 @@
     </div>
     <div>
       <div class="film-frame">
-        <a href="https://www.youtube.com/watch?v=l7vYGkFXLM4" target="_blank" rel="noopener noreferrer" aria-label="Watch the AIOS Cloud executive briefing on YouTube, 1 minute 49 seconds (opens in a new tab)" style="display:block;position:relative">
-          <img src="/assets/video/aios-executive.jpg?h=b1d4c82320" width="1920" height="1080" alt="Meridian Industrial Group in the AIOS Cloud Command Center" loading="lazy" style="display:block;width:100%;height:auto">
-          <span aria-hidden="true" style="position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,22,42,.12)"><span style="display:inline-flex;align-items:center;gap:.7em;background:#0f2130;color:white;padding:.8em 1.25em;border:1px solid #fff9;border-radius:2em;font-weight:600;box-shadow:0 3px 14px #0003"><svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor"><path d="M1 1L15 9L1 17Z"/></svg>Watch on YouTube</span></span>
-        </a>
+        <video controls playsinline preload="none" poster="/assets/video/aios-executive.jpg?h=b1d4c82320" aria-label="AIOS Cloud executive briefing">
+          <source src="/assets/video/aios-executive-720p.mp4?h=0fc22fdf72" type="video/mp4" media="(max-width: 760px)">
+          <source src="/assets/video/aios-executive-1080p.mp4?h=6d7278b302" type="video/mp4">
+          <track default kind="captions" label="English" src="/assets/video/aios-executive.en.vtt?h=cd2738014a" srclang="en">
+          <p><a href="/assets/video/aios-executive-1080p.mp4?h=6d7278b302">Watch the AIOS Cloud executive briefing</a></p>
+        </video>
       </div>
       <p class="film-note">1:49 · English captions</p>
     </div>
