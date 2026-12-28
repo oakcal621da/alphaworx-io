@@ -57,3 +57,21 @@
 }
 /* The chosen tab's screenshot is still loading: the previous one stays, dimmed. */
 .anat-shot .screen[aria-busy="true"] .anat-img img{opacity:.55}
+
+/* Whitmore series */
+#series-title{margin-top:14px}
+.series-intro{max-width:810px;font-size:19px;line-height:1.5;color:var(--muted);margin:16px 0 34px}
+.series-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(350px,1fr);gap:clamp(24px,3vw,48px)}
+.series-player{aspect-ratio:16/9;background:var(--navy);scroll-margin-top:98px}
+.series-player :is(a,img,iframe){display:block;width:100%;height:100%;border:0}
+.series-player a{position:relative}
+.series-player a span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--card);color:var(--ink);display:flex;align-items:center;gap:12px;font-weight:600;padding:13px 22px;white-space:nowrap}
+.series-player a span:before{content:"";border:8px solid transparent;border-left:13px solid var(--navy);border-right:0}
+.series-meta{margin-top:14px;display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.series-meta a{color:var(--link);font-weight:600}
+.series-list{display:grid;margin:0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+.series-list a{display:grid;grid-template-columns:2ch 1fr auto;align-items:center;gap:14px;min-height:44px;height:100%;font-size:16px;font-weight:500;padding:7px 10px;border-bottom:1px solid var(--line);line-height:1.25}
+.series-list span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.series-list span:first-child{color:var(--brass-ink);font-weight:600}
+.series-list a:hover,.series-list a:focus-visible{background:var(--mist);filter:none}
+@media(max-width:960px){.series-layout{grid-template-columns:1fr}.series-intro{font-size:17px;margin-bottom:22px}}

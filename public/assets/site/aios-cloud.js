@@ -78,3 +78,26 @@
   fromHash();
   window.addEventListener('hashchange', fromHash);
 })();
+
+// Ordinary playlist links still work without JavaScript. Load YouTube only on request.
+(function () {
+  var series = document.getElementById('first-90-days');
+  if (!series) return;
+  var player = series.querySelector('.series-player');
+  series.addEventListener('click', function (event) {
+    var link = event.target.closest('.series-list a, .series-player a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    var params = new URL(link.href).searchParams;
+    var frame = document.createElement('iframe');
+    frame.title = 'The CAIO’s first 90 days · AIOS Cloud video series';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + params.get('v') +
+      '?list=' + params.get('list') + '&playsinline=1&rel=0&autoplay=1';
+    player.replaceChildren(frame);
+    frame.focus({preventScroll:true});
+    player.scrollIntoView({block:'nearest'});
+  });
+})();
